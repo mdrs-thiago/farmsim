@@ -34,7 +34,7 @@ from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Pyth
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
-from farmsim_farm.fields import FIELDS_DIR, WORLDS_DIR, model_resource_path
+from farmsim_farm.fields import FIELDS_DIR, Field, model_resource_path
 
 BASE_BRIDGE_ARGS = [
     '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
@@ -252,7 +252,7 @@ def spawn_robot(context: LaunchContext, x, y, z, yaw):
 
 def _default_world(context):
     field = context.perform_substitution(LaunchConfiguration('field'))
-    world = context.perform_substitution(LaunchConfiguration('world')) or str(WORLDS_DIR / f'vollebekk_{field}.sdf')
+    world = context.perform_substitution(LaunchConfiguration('world')) or str(Field(field).world)
     return world
 
 
@@ -262,7 +262,7 @@ def generate_launch_description():
         description='Survey date of the field (folder name in farm/fields/)')
     world_arg = DeclareLaunchArgument(
         'world', default_value='',
-        description='World SDF; empty = worlds/vollebekk_<field>.sdf. record_dataset.py passes '
+        description='World SDF; empty = the field\'s world (worlds/vollebekk_<field>.sdf, or <field>.sdf for generated fields). record_dataset.py passes '
                     'a lighting/weed-randomised copy here.',
     )
     models_dir_arg = DeclareLaunchArgument(

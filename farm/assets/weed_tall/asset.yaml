@@ -1,0 +1,16 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.7
+- 1.4
+height_m: 0.5
+footprint_m: 0.2
+description: Placeholder tall weed (thistle-like)
+color:
+- 0.33
+- 0.48
+- 0.2
+placeholder: true
+collision: none

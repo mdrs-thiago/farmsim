@@ -1,0 +1,16 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.6
+- 1.6
+height_m: 0.05
+footprint_m: 0.2
+description: Placeholder low rosette weed (dandelion-like)
+color:
+- 0.3
+- 0.52
+- 0.12
+placeholder: true
+collision: none

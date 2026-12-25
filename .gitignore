@@ -21,3 +21,6 @@ outputs/*
 !outputs/COLCON_IGNORE
 farm/fields/*/model/
 farm/fields/*/topdown.png
+
+# scenario studio: uploaded GeoTIFFs can be GBs (the scenario.yaml + guides are kept)
+scenarios/*/sources/

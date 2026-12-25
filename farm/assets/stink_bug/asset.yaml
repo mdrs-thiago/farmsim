@@ -1,0 +1,17 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.85
+- 1.15
+height_m: 0.004
+footprint_m: 0.012
+habitat: plant
+description: Stink bug, e.g. Euschistus heros (~1.2 cm), on leaves
+color:
+- 0.45
+- 0.33
+- 0.18
+placeholder: true
+collision: none

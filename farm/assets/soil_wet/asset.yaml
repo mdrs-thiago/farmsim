@@ -1,0 +1,9 @@
+kind: ground
+texture: tile.jpg
+tile_m: 2.0
+description: Wet dark soil
+color:
+- 0.2549019607843137
+- 0.19607843137254902
+- 0.14901960784313725
+placeholder: true

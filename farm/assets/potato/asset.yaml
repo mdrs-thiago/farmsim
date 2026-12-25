@@ -1,0 +1,16 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.8
+- 1.2
+height_m: 0.4
+footprint_m: 0.35
+description: Placeholder potato plant
+color:
+- 0.22
+- 0.45
+- 0.14
+placeholder: true
+collision: none

@@ -1,0 +1,9 @@
+kind: ground
+texture: tile.jpg
+tile_m: 1.5
+description: Gravel farm road
+color:
+- 0.5294117647058824
+- 0.5098039215686274
+- 0.47058823529411764
+placeholder: true

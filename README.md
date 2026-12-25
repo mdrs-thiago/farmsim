@@ -3,6 +3,8 @@
 Thorvald II row following in photogrammetry models of the Vollebekk fields.
 You can simulate the robot in a surveyed field, record labelled camera data,
 train the row-perception CNN, and close the loop CNN → controller → robot.
+New fields can also be generated from any real place with the
+[Scenario Studio](#generating-new-scenarios-scenario-studio).
 
 Stack: Ubuntu 26.04, ROS 2 Lyrical (Python 3.14), Gazebo (gz-sim 10, via
 `ros_gz`), PyTorch, [torch-fis](https://github.com/mdrs-thiago/fuzzy_torch).
@@ -15,6 +17,7 @@ Stack: Ubuntu 26.04, ROS 2 Lyrical (Python 3.14), Gazebo (gz-sim 10, via
 - [Paths: which rows to drive](#paths-which-rows-to-drive)
 - [Controllers](#controllers)
 - [Perception and ground truth](#perception-and-ground-truth)
+- [Generating new scenarios (Scenario Studio)](#generating-new-scenarios-scenario-studio)
 - [Adding a new field](#adding-a-new-field)
 - [Troubleshooting](#troubleshooting)
 
@@ -30,23 +33,28 @@ farmsim/
 │   ├── fields/<date>/   one folder per survey: rows, label mesh, canopy/structure
 │   │                    rasters + georef, heightmap; model/ + topdown.png come from Drive
 │   ├── models/          shared props (the weed mesh scattered into corridors)
+│   ├── assets/          asset library for generated fields (crops, weeds, props, ground textures)
+│   ├── farmsim_farm/scenegen/  region -> generated field (elevation, imagery, layout, export)
+│   ├── farmsim_farm/studio/    Scenario Studio web UI (FastAPI + Leaflet + three.js)
 │   └── tools/           build the ground-truth rasters/mesh of a field
 ├── control/       ROS package farmsim_control: controllers -> (v, omega), path-following
 │                  node, RL environment
 ├── perception/    ROS package farmsim_perception: CNN / CNN-LSTM row models, line models,
 │                  training, label rendering + dataset export, perception node
 ├── utils/         farmsim_utils: config loading, sim process control, asset fetching
-├── cfg/           YAML for every script (robot, farm, control, paths/, ...)
+├── cfg/           YAML for every script (robot, farm, control, paths/, sweeps/, ...)
 ├── tests/         pytest suite (no simulator needed)
 ├── dataset/       (not in git) labelled sequences
 ├── models/        (not in git) trained weights
 ├── outputs/       (not in git) recordings, runs, previews
+├── scenarios/     scenario.yaml per generated field (+ painted density guides)
 │
 ├── select_path.py      define / check / preview the rows to drive
 ├── run_perception.py   perception only: offline on the dataset, or live in the sim
 ├── record_dataset.py   record labelled sequences for training
 ├── run_control.py      full stack in the sim: CNN + controller (or ground truth)
 ├── optimize.py         optimise CNN + controller together
+├── scenario_studio.py  web UI to generate new fields from real regions
 └── build.sh            colcon build of the ROS packages
 ```
 
@@ -109,6 +117,7 @@ source /opt/ros/lyrical/setup.bash
 python3 -m venv --system-site-packages ~/.venvs/farmsim
 source ~/.venvs/farmsim/bin/activate
 pip install -e '.[dev,drive]'
+pip install -e '.[studio]'     # optional: Scenario Studio / scenegen (pyproj, tifffile, fastapi, ...)
 ```
 
 This installs the four farmsim Python packages in editable mode, plus torch,
@@ -413,7 +422,192 @@ offset and heading come from the row geometry (`labeling/export_recording.py`).
 
 ---
 
+## Generating new scenarios (Scenario Studio)
+
+Surveyed fields need a drone flight and a photogrammetry run. To get many
+more varied fields, generate them from any real place: real elevation and
+imagery, crop rows you generate or trace yourself, soil profiles (ridges,
+beds, furrows), weeds and stones, and pest outbreaks. Plants, weeds and pests
+are placed at random from what you specify.
+
+```bash
+pip install -e '.[studio]'          # once
+python scenario_studio.py           # opens http://127.0.0.1:8765  (press ? there for a short guide)
+```
+
+Everything is autosaved to `scenarios/<id>/scenario.yaml`, and scenarios can
+be duplicated, renamed or deleted from the top bar. Undo and redo are Ctrl+Z
+and Ctrl+Shift+Z (including while painting density guides), and Esc stops any
+drawing or painting. Leaflet and three.js are bundled locally so the studio
+works offline (e.g. with local drone GeoTIFFs). A progress checklist at the
+bottom left shows what is still missing.
+
+1. **Region.** Get to the place:
+   - **Go to lat, lon** takes `-22.90, -47.06`, `22°54'S 47°03'W` or a pasted
+     Google Maps link.
+   - **Search** finds places by name.
+   - The map shows the cursor's coordinates at the bottom left; click them to
+     copy.
+
+   Press **+ New**, then drag the handles: ✥ moves the region, the corners
+   resize it, and the yellow knob rotates it to follow the field. Base layers
+   are Esri satellite, Sentinel-2 cloudless, Kartverket topo and OSM, with
+   optional place names.
+2. **Terrain.** Choose where elevation and imagery come from, then press
+   **Fetch & preview in 3D**.
+
+   | source | elevation | imagery |
+   |---|---|---|
+   | `auto` in Norway | Kartverket DTM, 1 m | Norge i bilder, falling back to Esri |
+   | `auto` elsewhere (e.g. Brazil) | AWS Terrain Tiles, ~30 m | Esri World Imagery |
+   | upload | any GeoTIFF DEM/DSM (e.g. ODM `dsm.tif`) | any GeoTIFF orthophoto (e.g. ODM `odm_orthophoto.tif`) |
+
+   - Other choices are `kartverket_dom`, `s2cloudless` (10 m), `flat` and
+     `none`.
+   - Norge i bilder only answers from authorised networks (NMBU's should be),
+     or with a ticket in `$NIB_TOKEN`.
+   - Outside Norway the global elevation is coarse, so upload your own drone
+     data where it matters.
+   - A ground texture can cover the photo where it shows crops you don't want
+     under the generated field.
+3. **Fields.** Pick a **crop preset**: potato on ridges, maize, soybean,
+   sugarcane in furrows, wheat, lettuce, or raised beds. Then lay out the
+   rows, either way:
+   - **Draw the field outline.** Rows are generated parallel at the direction
+     (yellow knob) and spacing you set. **Make rows editable →** turns them
+     into individual lines.
+   - **Trace rows by hand** over the satellite photo. Click along a row and
+     double-click to finish it; tracing continues with the next row until you
+     press Esc.
+
+   Click a row to select it, then move its points, delete it (Del), or make
+   N parallel copies one spacing to its left or right. An outline is
+   optional for traced rows.
+
+   The **soil profile** (flat, ridges, raised beds or furrows, with height and
+   widths) is drawn live as a cross-section together with the active Thorvald
+   variant's wheel tracks (plus a warning if row spacing or headland is tight
+   for the robot). It goes into the terrain mesh: fine across the rows, coarse
+   along them. The robot drives over the ridges, plants sit on their tops, and
+   `terrain_heightmap.npz` includes them.
+4. **Weeds & pests.**
+   - **Scatter zones** put weeds or stones anywhere, inside or outside fields,
+     on rows, or between rows.
+   - **Pest outbreaks** have random hotspots on the host fields, each with a
+     radius. Plants near a hotspot are likely infested, and the severity fades
+     towards the hotspot's edge. Infested plants get damaged variants (leaves
+     eaten, yellowing, 3 levels), and visible pest models sit on their leaves,
+     or on the ground for slugs.
+   - Placeholder pests: Colorado potato beetle, caterpillar (e.g. fall
+     armyworm), stink bug and slug.
+   - Any zone, field or outbreak can have a painted **density guide**
+     (georeferenced with its own `bbox` sidecar so moving/resizing the region
+     does not distort existing guides).
+5. **Generate.**
+   - **Preview layout** shows the rows and hotspots on the map, the plants in
+     3D (damaged plants brown, pests as red dots), and the counts and triangle
+     budget.
+   - **Build field + world** writes:
+     - `farm/fields/<id>/`: terrain (GLB) and vegetation (GLB) gz models,
+       `rows_centerline.yaml`, `terrain_heightmap.npz`, `georef.json`,
+       `label_mesh.glb` (with UVs), synthetic `vegetation_raster.png` and
+       `structure_raster.png` (+ `*_georef.json`), and `topdown.png/yaml`
+     - `placements.npz`: every instance with its asset, kind, pose, severity
+       and pest
+     - `pests.json` and `pests.npz`: hotspots, damage levels, and every pest
+       with its host plant
+     - `farm/worlds/<id>.sdf`
+   - Optional `world.vegetation_shadows: true` enables shadows on vegetation
+     for more realistic perception rendering (heavier in gz-sim).
+   - The same seed always gives the same field; change it for a new variant.
+
+Use the result like any other field:
+
+```bash
+ros2 launch farmsim_farm farm_sim.launch.py field:=<id> headless:=false
+python select_path.py --field <id> --list-rows
+python run_control.py farm.field=<id> run.path=paths/<your_path>.yaml
+```
+
+The UI is optional. The same steps run from the command line:
+
+```bash
+python -m farmsim_farm.scenegen new my_field --bbox 10.760 59.6618 10.764 59.6636
+python -m farmsim_farm.scenegen preview scenarios/my_field/scenario.yaml   # -> outputs/scenegen/my_field/layout.jpg
+python -m farmsim_farm.scenegen build scenarios/my_field/scenario.yaml --seed 7
+python -m farmsim_farm.scenegen build scenarios/vollebekk_demo/scenario.yaml \
+    --id vollebekk_maize_s2 --seed 2 --preset potato_a=maize --set zones.0.density_per_m2=0.2
+python -m farmsim_farm.scenegen sweep cfg/sweeps/vollebekk_variability.yaml --dry-run
+python -m farmsim_farm.scenegen sweep cfg/sweeps/vollebekk_variability.yaml
+python -m farmsim_farm.scenegen assets                                    # list the asset library
+```
+
+**Map variability (overrides & sweeps).** To test multiple crops, weed
+densities, planting gaps, soil profiles or seeds on the same real site without
+duplicating `scenario.yaml` files:
+- Single variant from the CLI: pass `--id <new_id>`, `--seed N`,
+  `--preset <field|index|*> =<preset>`, and `--set <dotted.path>=<yaml_val>`
+  to `scenegen build` or `preview`.
+- Batch sweep: write a short YAML (see
+  `cfg/sweeps/vollebekk_variability.yaml`) listing `base`, `prefix`, `seeds`,
+  `variants` (shorthands like `preset`, `crop`, `ground`, `spacing_m`,
+  `gap_prob`, `wobble_m`, `weed_density`, `pest_incidence`, plus arbitrary
+  `set` overrides), and optional `auto_path`. `scenegen sweep` prepares the
+  DEM/imagery once, builds every variant with ground-truth rasters, writes
+  default row paths under `cfg/paths/sweeps/`, and saves a manifest in
+  `outputs/scenegen/<prefix>_manifest.yaml`.
+
+`scenarios/vollebekk_demo/` is a worked example with:
+- a rotated region;
+- potato on generated rows on ridges, with a beetle outbreak;
+- maize on hand-traced, curved rows, with an armyworm outbreak;
+- weeds between the rows and stones outside the fields.
+
+**World frame.** x is east and y is north, in metres. The frame is a
+transverse Mercator projection centred on the region, so grid north is true
+north and the scale is 1. The lon/lat origin is in `georef.json` under
+`geo`.
+
+**Assets.** The library is `farm/assets/<name>/asset.yaml`:
+- `kind`: `crop`, `weed`, `prop`, `pest` or `ground`
+- `mesh`, or `texture` + `tile_m` for ground textures
+- `base_scale`, `up` (`z` or `y`), `scale` (size range), `color`,
+  `height_m`, `footprint_m`, `collision` (`none` or `cylinder`), and
+  `habitat` (`plant` or `ground`) for pests
+
+The shipped models are low-poly placeholders, made by
+`python -m farmsim_farm.scenegen.placeholders`. To add a real crop or pest,
+drop in a folder with any mesh trimesh reads (OBJ+MTL, GLB, DAE, STL, PLY).
+It appears in the studio straight away.
+- Damage variants are made from any crop mesh: green parts lose leaves and
+  turn yellow-brown.
+- Keep plants light. Instances are baked into a few static GLB meshes per
+  ~30 m tile. Above ~8 M triangles, gz-sim gets slow.
+
+**What to commit.**
+- Commit `scenarios/<id>/`: `scenario.yaml` and `guides/`.
+- Don't commit the generated `farm/fields/<id>/`. It ignores itself (it
+  holds hundreds of MB) and can be rebuilt with `scenegen build`.
+- Uploaded GeoTIFFs in `scenarios/<id>/sources/` are git-ignored too.
+  Share them separately.
+- Downloads are cached in `outputs/geocache/`.
+
+**Limits.**
+- Driving, control, perception runs, and `record_dataset.py` all work on
+  generated fields (synthetic `vegetation_raster.png` and
+  `structure_raster.png` are generated during `build`).
+- Shipped assets are low-poly placeholders; for realistic perception training,
+  drop real crop/weed meshes into `farm/assets/` and enable
+  `world.vegetation_shadows: true`.
+- `placements.npz` and `pests.npz` hold the exact positions needed to
+  render instance labels or pest boxes from the camera pose.
+
+---
+
 ## Adding a new field
+
+To generate a field from a real place instead of surveying it, see
+[Scenario Studio](#generating-new-scenarios-scenario-studio).
 
 A field is a folder `farm/fields/<date>/` plus a world `farm/worlds/vollebekk_<date>.sdf`.
 
@@ -449,6 +643,9 @@ only has its model.
 | `record_dataset`: 0 frames | camera or pose topics missing. Check `outputs/recordings/<session>/record.log` and that only one sim runs. |
 | label rendering fails (moderngl / EGL) | needs an OpenGL-capable GPU driver. Check with `python -c "import moderngl; moderngl.create_standalone_context()"`. |
 | runs much slower than real time | expected with the large terrain mesh. Use `sim.headless=true` and close other GPU apps. `run.max_duration_s` is wall-clock time. |
+| studio log: `nib: Norge i bilder refused the request` | Norge i bilder only serves authorised networks. Under `auto` the build falls back to Esri. Use the NMBU network, set `$NIB_TOKEN`, or upload an orthophoto. |
+| studio: grey "Map data not yet available" in imagery | Esri has no imagery at that zoom. scenegen retries a zoom lower; if the area is still blank, use `s2cloudless` or upload an orthophoto. |
+| generated world loads slowly / low real-time factor | too many vegetation triangles: increase plant spacing, shrink fields, or use lighter assets (the Generate step shows the estimate). |
 | `run_control` stops with `stalled` | the robot made no progress for 60 s: off the row or stuck. Check `control_log.jsonl`. |
 
 ---

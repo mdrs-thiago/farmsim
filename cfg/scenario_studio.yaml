@@ -1,0 +1,6 @@
+# scenario_studio.py: local web UI for generating fields from real regions.
+studio:
+  host: 127.0.0.1        # keep local; the studio writes into the repo
+  port: 8765
+  open_browser: true
+  scenarios_dir: scenarios

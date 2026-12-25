@@ -1,0 +1,16 @@
+kind: prop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.5
+- 1.8
+height_m: 0.08
+footprint_m: 0.15
+description: Small stone
+color:
+- 0.45
+- 0.43
+- 0.4
+placeholder: true
+collision: none

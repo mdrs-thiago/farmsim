@@ -1,0 +1,16 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.85
+- 1.15
+height_m: 0.7
+footprint_m: 0.12
+description: Placeholder wheat tuft (blades + ears)
+color:
+- 0.42
+- 0.55
+- 0.16
+placeholder: true
+collision: none

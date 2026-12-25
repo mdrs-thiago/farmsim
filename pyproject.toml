@@ -24,6 +24,8 @@ dependencies = [
 [project.optional-dependencies]
 drive = ["gdown"]
 dev = ["pytest"]
+# scenario_studio.py + farmsim_farm.scenegen: region -> generated field
+studio = ["pyproj", "tifffile", "requests", "fastapi", "uvicorn", "python-multipart"]
 
 [tool.setuptools]
 package-dir = {"farmsim_utils" = "utils/farmsim_utils", "farmsim_control" = "control/farmsim_control", "farmsim_farm" = "farm/farmsim_farm", "farmsim_perception" = "perception/farmsim_perception"}
@@ -31,12 +33,17 @@ packages = [
     "farmsim_utils",
     "farmsim_control",
     "farmsim_farm",
+    "farmsim_farm.scenegen",
+    "farmsim_farm.studio",
     "farmsim_perception",
     "farmsim_perception.models",
     "farmsim_perception.training",
     "farmsim_perception.anomalies",
     "farmsim_perception.labeling",
 ]
+
+[tool.setuptools.package-data]
+"farmsim_farm.studio" = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

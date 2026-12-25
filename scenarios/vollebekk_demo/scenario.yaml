@@ -1,0 +1,180 @@
+# Example scenario: two blocks next to the Vollebekk fields (NMBU, Ås).
+#  - a rotated region (12 deg),
+#  - potato on ridges (generated rows) with a Colorado potato beetle outbreak,
+#  - maize on hand-traced, gently curved rows with a fall-armyworm outbreak,
+#  - weeds between the rows and stones outside the fields.
+# Open it in the studio (python scenario_studio.py) or build it directly:
+#   python -m farmsim_farm.scenegen build scenarios/vollebekk_demo/scenario.yaml
+seed: 1
+region:
+  center: [10.762, 59.6627]
+  size_m: [190.0, 150.0]
+  rotation_deg: 12.0
+sources: {dem: auto, imagery: auto}
+terrain: {resolution_m: 0.5, texture_px_per_m: 8, texture_max_px: 8192, z_exaggeration: 1.0, base_ground: null, base_ground_opacity: 1.0,
+  max_triangles: 600000}
+world: {shadows: true}
+limits: {max_instances: 400000, max_area_km2: 1.0}
+fields:
+- name: potato_a
+  preset: potato_ridges
+  polygon:
+  - [10.760755, 59.6622929]
+  - [10.7623557, 59.6622477]
+  - [10.7624446, 59.6630619]
+  - [10.760844, 59.6631071]
+  crop: {potato: 1.0}
+  rows:
+    mode: generated
+    lines: null
+    bearing_deg: 95
+    spacing_m: 0.75
+    offset_m: 0.0
+    headland_m: 4
+    plant_spacing_m: [0.28, 0.38]
+    jitter_m: 0.02
+    gap_prob: 0.03
+    gap_length_m: [0.3, 1.5]
+    wobble_m: 0.0
+    wobble_wavelength_m: 25.0
+    scale: [0.85, 1.15]
+    min_length_m: 2.0
+  profile: {type: ridges, height_m: 0.18, top_width_m: 0.2, base_width_m: 0.75, noise_m: 0.02}
+  ground: soil_dry
+  ground_opacity: 0.85
+  density_guide: null
+- name: maize_b
+  preset: maize
+  polygon: null
+  crop: {maize: 1.0}
+  rows:
+    mode: manual
+    lines:
+    - - [10.7629515, 59.6623381]
+      - [10.7629533, 59.6624286]
+      - [10.762959, 59.6625191]
+      - [10.7629678, 59.6626095]
+      - [10.7629782, 59.6627]
+      - [10.7629886, 59.6627905]
+      - [10.7629973, 59.6628809]
+      - [10.763003, 59.6629714]
+      - [10.7630049, 59.6630619]
+    - - [10.7629649, 59.6623381]
+      - [10.7629667, 59.6624286]
+      - [10.7629724, 59.6625191]
+      - [10.7629811, 59.6626095]
+      - [10.7629915, 59.6627]
+      - [10.7630019, 59.6627905]
+      - [10.7630107, 59.6628809]
+      - [10.7630164, 59.6629714]
+      - [10.7630182, 59.6630619]
+    - - [10.7629782, 59.6623381]
+      - [10.76298, 59.6624286]
+      - [10.7629857, 59.6625191]
+      - [10.7629945, 59.6626095]
+      - [10.7630049, 59.6627]
+      - [10.7630153, 59.6627905]
+      - [10.763024, 59.6628809]
+      - [10.7630297, 59.6629714]
+      - [10.7630315, 59.6630619]
+    - - [10.7629915, 59.6623381]
+      - [10.7629933, 59.6624286]
+      - [10.7629991, 59.6625191]
+      - [10.7630078, 59.6626095]
+      - [10.7630182, 59.6627]
+      - [10.7630286, 59.6627905]
+      - [10.7630373, 59.6628809]
+      - [10.7630431, 59.6629714]
+      - [10.7630449, 59.6630619]
+    - - [10.7630049, 59.6623381]
+      - [10.7630067, 59.6624286]
+      - [10.7630124, 59.6625191]
+      - [10.7630212, 59.6626095]
+      - [10.7630315, 59.6627]
+      - [10.7630419, 59.6627905]
+      - [10.7630507, 59.6628809]
+      - [10.7630564, 59.6629714]
+      - [10.7630582, 59.6630619]
+    - - [10.7630182, 59.6623381]
+      - [10.76302, 59.6624286]
+      - [10.7630257, 59.6625191]
+      - [10.7630345, 59.6626095]
+      - [10.7630449, 59.6627]
+      - [10.7630553, 59.6627905]
+      - [10.763064, 59.6628809]
+      - [10.7630697, 59.6629714]
+      - [10.7630715, 59.6630619]
+    - - [10.7630316, 59.6623381]
+      - [10.7630334, 59.6624286]
+      - [10.7630391, 59.6625191]
+      - [10.7630478, 59.6626095]
+      - [10.7630582, 59.6627]
+      - [10.7630686, 59.6627905]
+      - [10.7630774, 59.6628809]
+      - [10.7630831, 59.6629714]
+      - [10.7630849, 59.6630619]
+    - - [10.7630449, 59.6623381]
+      - [10.7630467, 59.6624286]
+      - [10.7630524, 59.6625191]
+      - [10.7630612, 59.6626095]
+      - [10.7630716, 59.6627]
+      - [10.7630819, 59.6627905]
+      - [10.7630907, 59.6628809]
+      - [10.7630964, 59.6629714]
+      - [10.7630982, 59.6630619]
+    bearing_deg: 90.0
+    spacing_m: 0.75
+    offset_m: 0.0
+    headland_m: 3.0
+    plant_spacing_m: [0.16, 0.24]
+    jitter_m: 0.02
+    gap_prob: 0.03
+    gap_length_m: [0.3, 1.5]
+    wobble_m: 0.0
+    wobble_wavelength_m: 25.0
+    scale: [0.85, 1.15]
+    min_length_m: 2.0
+  profile: {type: flat, height_m: 0.15, top_width_m: 0.25, base_width_m: null, noise_m: 0.02}
+  ground: soil_wet
+  ground_opacity: 0.85
+  density_guide: null
+zones:
+- name: weeds_in_crop
+  polygon: null
+  assets: {weed_rosette: 0.7, weed_tall: 0.3}
+  density_per_m2: 0.06
+  min_spacing_m: 0.25
+  scale: [0.8, 1.2]
+  where: corridors
+  density_guide: null
+- name: stones
+  polygon: null
+  assets: {rock_small: 0.9, rock_large: 0.1}
+  density_per_m2: 0.01
+  min_spacing_m: 0.25
+  scale: [0.8, 1.2]
+  where: outside_fields
+  density_guide: null
+pests:
+- name: beetles
+  pest: potato_beetle
+  hosts: [potato_a]
+  hotspots: 4
+  radius_m: [3.0, 7.0]
+  incidence: 0.85
+  background: 0.01
+  pests_per_plant: 3
+  damage: {defoliation: 0.6, discoloration: 0.6}
+  density_guide: null
+- name: armyworm
+  pest: caterpillar
+  hosts: [maize_b]
+  hotspots: 2
+  radius_m: [2.0, 4.0]
+  incidence: 0.7
+  background: 0.02
+  pests_per_plant: 2
+  damage: {defoliation: 0.4, discoloration: 0.2}
+  density_guide: null
+id: vollebekk_demo
+bbox: [10.760031397971822, 59.6618408093514, 10.763968602028179, 59.6635591906486]

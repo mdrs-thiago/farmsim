@@ -1,0 +1,16 @@
+kind: weed
+mesh: ../../models/plants_disorganized/meshes/acanthus.stl
+base_scale: 0.005
+up: z
+scale:
+- 0.6
+- 1.4
+color:
+- 0.25
+- 0.55
+- 0.08
+height_m: 0.24
+footprint_m: 0.45
+collision: none
+description: Acanthus weed mesh (the one world_gen scatters); ~4.8k triangles, use
+  sparingly

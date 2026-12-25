@@ -1,0 +1,16 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale:
+- 0.8
+- 1.2
+height_m: 0.2
+footprint_m: 0.3
+description: Placeholder lettuce head
+color:
+- 0.45
+- 0.7
+- 0.25
+placeholder: true
+collision: none

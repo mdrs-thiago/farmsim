@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet.min.css">
+  <link rel="stylesheet" href="vendor/leaflet.draw.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">farmsim <span>Scenario Studio</span></div>
+    <label class="scenario-pick" title="Each scenario is scenarios/&lt;id&gt;/scenario.yaml">Scenario
+      <select id="scenario-select"></select>
+    </label>
+    <button id="btn-new" class="ghost">+ New</button>
+    <button id="btn-dup" class="ghost small" title="Duplicate current scenario">Copy</button>
+    <button id="btn-ren" class="ghost small" title="Rename current scenario">Rename</button>
+    <button id="btn-del" class="ghost small danger" title="Delete current scenario">Delete</button>
+    <div class="undo">
+      <button id="btn-undo" class="ghost icon" title="Undo (Ctrl+Z)" disabled>↶</button>
+      <button id="btn-redo" class="ghost icon" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
+    </div>
+    <span id="save-state" class="save-state"></span>
+    <div class="spacer"></div>
+    <form id="goto-form" class="goto" title="Latitude, longitude — decimal (-22.90, -47.06), degrees-minutes-seconds, or a Google Maps link">
+      <input id="goto-input" type="text" placeholder="Go to lat, lon (e.g. -22.90, -47.06)" autocomplete="off">
+      <button type="submit">Go</button>
+    </form>
+    <form id="search-form" class="search">
+      <input id="search-input" type="search" placeholder="Search a place…" autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </form>
+    <button id="btn-help" class="ghost icon" title="How the studio works">?</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <nav class="steps" id="steps">
+        <button data-step="region" class="active"><b>1</b>Region</button>
+        <button data-step="terrain"><b>2</b>Terrain</button>
+        <button data-step="fields"><b>3</b>Fields</button>
+        <button data-step="extras"><b>4</b>Weeds &amp; pests</button>
+        <button data-step="generate"><b>5</b>Generate</button>
+      </nav>
+      <div id="panel" class="panel"></div>
+      <div id="error" class="error" hidden></div>
+      <div id="checklist" class="checklist"></div>
+    </aside>
+
+    <section class="stage">
+      <nav class="views" id="views">
+        <button data-view="map" class="active">Map</button>
+        <button data-view="3d">3D preview</button>
+        <button data-view="layout">Layout image</button>
+        <div class="spacer"></div>
+        <span id="mode-hint" class="mode-hint" hidden></span>
+      </nav>
+      <div id="map" class="view"></div>
+      <button id="cursor-pos" class="cursor-pos" title="Cursor position — click to copy">—</button>
+      <div id="view3d" class="view" hidden>
+        <div class="view3d-controls">
+          <label>Height ×<input id="z-scale" type="range" min="1" max="10" step="0.5" value="1"><output id="z-scale-out">1</output></label>
+          <label><input id="show-plants" type="checkbox" checked> plants</label>
+          <label><input id="show-rows" type="checkbox" checked> rows</label>
+          <span class="legend"><i class="dot sick"></i>damaged <i class="dot pest"></i>pests (enlarged) · base DEM only</span>
+        </div>
+        <div id="view3d-empty" class="empty">Run <b>Preview</b> (step 2 or 5) to see the terrain in 3D.</div>
+      </div>
+      <div id="viewlayout" class="view" hidden>
+        <div id="layout-empty" class="empty">Run <b>Preview layout</b> in step 5.</div>
+        <img id="layout-img" alt="Generated layout drawn on the terrain texture" hidden>
+      </div>
+      <div id="log" class="log" hidden>
+        <div class="log-head"><span id="log-title">Job</span><span><button id="log-cancel" class="ghost small" hidden>Cancel</button> <button id="log-close" class="ghost small">×</button></span></div>
+        <pre id="log-body"></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help" class="help">
+    <h2>Scenario Studio in five steps</h2>
+    <ol>
+      <li><b>Region.</b> Go to the place (lat/lon box or search, top right). Click <i>Draw region</i> and drag a rectangle,
+        then drag the <span class="k">●</span> handles: centre to move, corners to resize, the round knob to rotate.</li>
+      <li><b>Terrain.</b> Keep <i>auto</i> (Kartverket in Norway, global data elsewhere) or upload your own drone
+        orthophoto / elevation GeoTIFF. <i>Fetch &amp; preview</i> shows it in 3D.</li>
+      <li><b>Fields.</b> Pick a crop preset, then either <i>draw the field outline</i> (rows are generated parallel at the
+        direction you set) or <i>trace rows by hand</i> over the satellite image. Generated rows can be converted to
+        editable ones. Choose the soil profile: flat, ridges, raised beds or furrows.</li>
+      <li><b>Weeds &amp; pests.</b> Scatter weeds and stones; add pest outbreaks: hotspots where plants get damaged
+        and visible pests sit on the leaves (positions are saved for labels).</li>
+      <li><b>Generate.</b> Preview the random layout (change the seed for variants), then build the field + world.</li>
+    </ol>
+    <p><b>Map tips.</b> Esc stops drawing/painting. Ctrl+Z / Ctrl+Shift+Z undo / redo. Click a row to select it.
+      The coordinates under the cursor are shown bottom-left (click to copy).</p>
+    <p>Everything is saved to <code>scenarios/&lt;id&gt;/scenario.yaml</code>; the same build runs from the command line:
+      <code>python -m farmsim_farm.scenegen build scenarios/&lt;id&gt;/scenario.yaml</code>.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <script src="vendor/leaflet.min.js"></script>
+  <script src="vendor/leaflet.draw.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="geo.js"></script>
+  <script src="brush.js"></script>
+  <script src="view3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

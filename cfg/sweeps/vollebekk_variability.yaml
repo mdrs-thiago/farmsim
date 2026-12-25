@@ -1,0 +1,39 @@
+# Example map variability sweep based on scenarios/vollebekk_demo/scenario.yaml.
+# Dry-run first to inspect the planned variants:
+#   python -m farmsim_farm.scenegen sweep cfg/sweeps/vollebekk_variability.yaml --dry-run
+# Build all variants (terrain/imagery are prepared once and reused):
+#   python -m farmsim_farm.scenegen sweep cfg/sweeps/vollebekk_variability.yaml
+
+base: scenarios/vollebekk_demo/scenario.yaml
+prefix: vollebekk_var
+seeds: [1, 2]
+auto_path:
+  rows: 2
+  out_dir: cfg/paths/sweeps
+
+variants:
+  - name: potato_clean
+    preset: potato_ridges
+    weed_density: 0.01
+    gap_prob: 0.02
+
+  - name: potato_weedy
+    preset: potato_ridges
+    weed_density: 0.25
+    gap_prob: 0.10
+    pest_incidence: 0.9
+
+  - name: maize_wet
+    preset: maize
+    ground: soil_wet
+    weed_density: 0.08
+    wobble_m: 0.12
+
+  - name: soybean_gaps
+    preset: soybean
+    weed_density: 0.12
+    gap_prob: 0.18
+
+  - name: sugarcane_furrows
+    preset: sugarcane_furrows
+    weed_density: 0.05

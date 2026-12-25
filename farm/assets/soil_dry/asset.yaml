@@ -1,0 +1,9 @@
+kind: ground
+texture: tile.jpg
+tile_m: 2.0
+description: Dry tilled soil, light brown
+color:
+- 0.49019607843137253
+- 0.39215686274509803
+- 0.29411764705882354
+placeholder: true
