@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Oriental mole cricket (Gryllotalpa orientalis). Real size, in metres, origin on the ground. meshes/ holds 2 variants; this file shows the first one.
+     Source: ffish.asia / floraZia.com, https://sketchfab.com/3d-models/acaa7ae41665434bb5abf76335c295db. License: CC0-1.0. -->
+<sdf version="1.6">
+  <model name="insect_gryllotalpa_orientalis">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://insect_gryllotalpa_orientalis/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://insect_gryllotalpa_orientalis/materials/textures/insect_gryllotalpa_orientalis.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

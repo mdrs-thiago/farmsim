@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Red slug (Arion rufus). Real size, in metres, origin on the ground. meshes/ holds 2 variants; this file shows the first one.
+     Source: "Arion rufus" by BrandonHolt, https://sketchfab.com/3d-models/1777b0ce4ecb420193fe12f2cd597ebe. Recoloured. License: CC-BY-4.0. -->
+<sdf version="1.6">
+  <model name="insect_arion_rufus">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://insect_arion_rufus/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://insect_arion_rufus/materials/textures/insect_arion_rufus.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

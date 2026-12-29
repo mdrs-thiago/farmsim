@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Southern green stink bug (Nezara viridula). Real size, in metres, origin on the ground. meshes/ holds 2 variants; this file shows the first one.
+     Source: Shape: Welbert Filho (modelled for this project). Skin: photo "Nezara viridula2" by Sandy Rae, Wikimedia Commons, CC BY-SA 3.0. License: CC-BY-SA-3.0. -->
+<sdf version="1.6">
+  <model name="insect_nezara_viridula">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://insect_nezara_viridula/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://insect_nezara_viridula/materials/textures/insect_nezara_viridula.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

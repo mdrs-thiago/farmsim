@@ -1,0 +1,5 @@
+newmtl weed_plantago_asiatica
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.05 0.05 0.05
+map_Kd ../materials/textures/weed_plantago_asiatica.jpg

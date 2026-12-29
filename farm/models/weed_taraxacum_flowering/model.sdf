@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Dandelion in flower (Taraxacum sp.). Real size, in metres, origin on the ground. meshes/ holds 3 variants; this file shows the first one.
+     Source: ffish.asia / floraZia.com, https://sketchfab.com/3d-models/1cbd818a50c4404fb971fee0bcb45679. License: CC0-1.0. -->
+<sdf version="1.6">
+  <model name="weed_taraxacum_flowering">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://weed_taraxacum_flowering/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://weed_taraxacum_flowering/materials/textures/weed_taraxacum_flowering.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Colorado potato beetle (Leptinotarsa decemlineata). Real size, in metres, origin on the ground. meshes/ holds 2 variants; this file shows the first one.
+     Source: "Leptinotarsa decemlineata" by DiNArDa (disc3d), https://sketchfab.com/3d-models/4c23e2622a8749979f49ad1632cab94d. License: CC-BY-4.0. -->
+<sdf version="1.6">
+  <model name="insect_leptinotarsa_decemlineata">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://insect_leptinotarsa_decemlineata/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://insect_leptinotarsa_decemlineata/materials/textures/insect_leptinotarsa_decemlineata.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

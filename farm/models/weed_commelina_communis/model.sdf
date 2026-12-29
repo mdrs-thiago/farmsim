@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Asiatic dayflower (Commelina communis). Real size, in metres, origin on the ground. meshes/ holds 3 variants; this file shows the first one.
+     Source: ffish.asia / floraZia.com, https://sketchfab.com/3d-models/8df5aac71e624d9aa7e3cb0060557f8d. License: CC0-1.0. -->
+<sdf version="1.6">
+  <model name="weed_commelina_communis">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://weed_commelina_communis/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://weed_commelina_communis/materials/textures/weed_commelina_communis.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

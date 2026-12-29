@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- Dandelion, leaves only (Taraxacum sp.). Real size, in metres, origin on the ground. meshes/ holds 3 variants; this file shows the first one.
+     Source: CropCraft, Romea, https://github.com/Romea/cropcraft. License: Apache-2.0. -->
+<sdf version="1.6">
+  <model name="weed_taraxacum">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://weed_taraxacum/meshes/0.obj</uri></mesh></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <double_sided>true</double_sided>
+          <pbr><metal>
+            <albedo_map>model://weed_taraxacum/materials/textures/weed_taraxacum.jpg</albedo_map>
+            <roughness>0.95</roughness>
+            <metalness>0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
