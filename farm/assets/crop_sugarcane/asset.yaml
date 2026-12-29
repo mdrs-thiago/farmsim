@@ -1,0 +1,12 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 2.09
+footprint_m: 1.18
+description: 'Sugarcane clump, five stalks (Saccharum)'
+color: [0.32, 0.48, 0.15]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho, made for this project (shape and texture)'

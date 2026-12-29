@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.631
+footprint_m: 0.57
+description: 'Slough grass (Beckmannia syzigachne)'
+color: [0.42, 0.52, 0.22]
+collision: none
+license: 'CC0-1.0 (ears), BSD (leaves)'
+source: 'Ears: ffish.asia / floraZia.com, https://sketchfab.com/3d-models/6c8e7a19e72f4ebaa6863785b90605ad. Leaves: Welbert Filho (modelled for this project)'

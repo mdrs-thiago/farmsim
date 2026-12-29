@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.295
+footprint_m: 0.26
+description: 'Asiatic dayflower (Commelina communis)'
+color: [0.39, 0.47, 0.23]
+collision: none
+license: 'CC0-1.0'
+source: 'ffish.asia / floraZia.com, https://sketchfab.com/3d-models/8df5aac71e624d9aa7e3cb0060557f8d'

@@ -1,0 +1,12 @@
+newmtl leaf
+Ka 1 1 1
+Kd 0.96 1 0.96
+Ks 0.05 0.05 0.05
+map_Kd texture.jpg
+
+newmtl rest
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.05 0.05 0.05
+map_Kd texture.jpg
+

@@ -1,0 +1,12 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.79
+footprint_m: 0.17
+description: 'Wheat tuft at heading (Triticum aestivum)'
+color: [0.31, 0.47, 0.17]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho, made for this project (shape and texture)'

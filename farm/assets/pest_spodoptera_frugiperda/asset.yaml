@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00557
+footprint_m: 0.035
+habitat: plant
+description: 'Fall armyworm larva (Spodoptera frugiperda)'
+color: [0.50, 0.44, 0.32]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'

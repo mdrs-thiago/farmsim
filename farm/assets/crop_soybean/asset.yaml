@@ -1,0 +1,12 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.62
+footprint_m: 0.37
+description: 'Soybean with pods (Glycine max)'
+color: [0.23, 0.42, 0.11]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho, made for this project (shape and texture)'

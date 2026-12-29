@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00732
+footprint_m: 0.012
+habitat: plant
+description: 'Colorado potato beetle (Leptinotarsa decemlineata)'
+color: [0.48, 0.38, 0.26]
+collision: none
+license: 'CC-BY-4.0'
+source: '"Leptinotarsa decemlineata" by DiNArDa (disc3d), https://sketchfab.com/3d-models/4c23e2622a8749979f49ad1632cab94d'

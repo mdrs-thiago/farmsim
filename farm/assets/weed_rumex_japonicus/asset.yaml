@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.233
+footprint_m: 0.58
+description: 'Japanese dock (Rumex japonicus)'
+color: [0.43, 0.48, 0.14]
+collision: none
+license: 'CC0-1.0'
+source: 'ffish.asia / floraZia.com, https://sketchfab.com/3d-models/253f91f26ea84266a8b88a8c9cbc606a'
