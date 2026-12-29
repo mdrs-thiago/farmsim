@@ -89,6 +89,27 @@ WEED_BASE_SCALE = 0.005  # matches plants_disorganized/model.sdf's own per-plant
 WEED_BASE_SCALE = 0.005  # matches plants_disorganized/model.sdf's own per-plant scale
 
 
+def weed_catalogue(species, models_dir=None):
+    """[(name, n_variants)] for the textured weeds in farm/models. `species` is
+    'all', a comma-separated string or a list of folder names; empty -> [],
+    which keeps the original acanthus mesh."""
+    if not species:
+        return []
+    if models_dir is None:
+        from farmsim_farm.fields import SHARED_MODELS_DIR as models_dir
+    found = {}
+    for d in sorted(os.listdir(models_dir)):
+        meshes = os.path.join(models_dir, d, 'meshes')
+        if d.startswith('weed_') and os.path.isdir(meshes):
+            found[d] = sum(f.endswith('.obj') for f in os.listdir(meshes))
+    names = species.split(',') if isinstance(species, str) else list(species)
+    names = sorted(found) if names == ['all'] else [n.strip() for n in names]
+    unknown = [n for n in names if n not in found]
+    if unknown:
+        raise ValueError(f'unknown weed species {unknown} (available: {sorted(found)})')
+    return [(n, found[n]) for n in names]
+
+
 def load_heightmap(path):
     """Terrain heightmap baked by bake_terrain_heightmap.py, or None if absent.
 
@@ -128,7 +149,7 @@ def spawn_height(heightmap, x, y, clearance=0.1, radius=1.3, fallback=2.0):
 
 def add_weeds(world_elem, rows_file, rng, n_weeds_range=(0, 10),
                corridor_offset_range=(0.4, 0.9), weed_scale_range=(0.6, 1.4), drop_z=1.5,
-               heightmap=None):
+               heightmap=None, catalogue=()):
     """Scatter a randomized number of weed/clutter plant instances into
     the world's row corridors, appended as new <model> children of
     `world_elem`. Pure visual distractor content: the label pipeline's
@@ -162,6 +183,11 @@ def add_weeds(world_elem, rows_file, rng, n_weeds_range=(0, 10),
     laterally by corridor_offset_range (into the drivable corridor
     between beds, not on top of the bed itself) and at a random point
     along the row's length. Returns the number of weeds actually added.
+
+    `catalogue` (weed_catalogue()) swaps the acanthus for textured species at
+    real size: each weed draws one species and one mesh variant. With an empty
+    catalogue nothing extra is drawn from `rng`, so existing seeds give the
+    same worlds as before.
     """
     with open(rows_file) as f:
         rows = yaml.safe_load(f)['rows']
@@ -223,6 +249,20 @@ def add_weeds(world_elem, rows_file, rng, n_weeds_range=(0, 10),
         visual = ET.SubElement(link, 'visual', {'name': 'visual'})
         vis_geom = ET.SubElement(visual, 'geometry')
         mesh = ET.SubElement(vis_geom, 'mesh')
+        if catalogue:
+            name, n_variants = rng.choice(catalogue)
+            ET.SubElement(mesh, 'uri').text = f'model://{name}/meshes/{rng.randrange(n_variants)}.obj'
+            size = scale / WEED_BASE_SCALE  # these meshes are already in metres
+            ET.SubElement(mesh, 'scale').text = f'{size:.3f} {size:.3f} {size:.3f}'
+            material = ET.SubElement(visual, 'material')
+            ET.SubElement(material, 'diffuse').text = '1 1 1 1'
+            ET.SubElement(material, 'specular').text = '0.05 0.05 0.05 1'
+            ET.SubElement(material, 'double_sided').text = 'true'  # leaves are single-sided meshes
+            metal = ET.SubElement(ET.SubElement(material, 'pbr'), 'metal')
+            ET.SubElement(metal, 'albedo_map').text = f'model://{name}/materials/textures/{name}.jpg'
+            ET.SubElement(metal, 'roughness').text = '0.95'
+            ET.SubElement(metal, 'metalness').text = '0'
+            continue
         ET.SubElement(mesh, 'uri').text = WEED_MESH_URI
         ET.SubElement(mesh, 'scale').text = f'{scale:.5f} {scale:.5f} {scale:.5f}'
         material = ET.SubElement(visual, 'material')
@@ -411,6 +451,9 @@ def build_parser():
                              'placement; without it weeds fall back to drop-and-settle')
     parser.add_argument('--n-weeds-min', type=int, default=0)
     parser.add_argument('--n-weeds-max', type=int, default=25)
+    parser.add_argument('--weed-species', default='',
+                        help="textured weeds from farm/models: 'all' or a comma-separated list "
+                             'of weed_* folders; empty keeps the original acanthus mesh')
     parser.add_argument('--weed-corridor-offset-min', type=float, default=0.15)
     parser.add_argument('--weed-corridor-offset-max', type=float, default=1.0)
     return parser
@@ -446,7 +489,7 @@ def generate(args):
     n_weeds = add_weeds(weed_world_elem, args.rows_file, rng,
                          n_weeds_range=(args.n_weeds_min, args.n_weeds_max),
                          corridor_offset_range=(args.weed_corridor_offset_min, args.weed_corridor_offset_max),
-                         heightmap=heightmap)
+                         heightmap=heightmap, catalogue=weed_catalogue(args.weed_species))
     weed_tree.write(world_path, encoding='utf-8', xml_declaration=True)
 
     if args.navigation_profile == 'expected':
@@ -508,6 +551,7 @@ def generate(args):
         'camera_hfov': camera_hfov,
         'camera_noise_stddev': camera_noise,
         'n_weeds': n_weeds,
+        'weed_species': args.weed_species or None,
         **control_params,
     }
 

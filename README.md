@@ -29,7 +29,7 @@ farmsim/
 ├── farm/          ROS package farmsim_farm: worlds, launch files, row geometry, paths
 │   ├── fields/<date>/   one folder per survey: rows, label mesh, canopy/structure
 │   │                    rasters + georef, heightmap; model/ + topdown.png come from Drive
-│   ├── models/          shared props (the weed mesh scattered into corridors)
+│   ├── models/          shared props: weeds scattered into corridors, insects (see its README)
 │   └── tools/           build the ground-truth rasters/mesh of a field
 ├── control/       ROS package farmsim_control: controllers -> (v, omega), path-following
 │                  node, RL environment
