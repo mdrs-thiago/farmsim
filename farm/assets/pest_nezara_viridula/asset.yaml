@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00451
+footprint_m: 0.017
+habitat: plant
+description: 'Southern green stink bug (Nezara viridula)'
+color: [0.46, 0.59, 0.30]
+collision: none
+license: 'CC-BY-SA-3.0'
+source: 'Shape: Welbert Filho (modelled for this project). Skin: photo "Nezara viridula2" by Sandy Rae, Wikimedia Commons, CC BY-SA 3.0'

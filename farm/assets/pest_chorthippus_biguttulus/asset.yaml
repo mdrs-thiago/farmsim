@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.0202
+footprint_m: 0.022
+habitat: plant
+description: 'Bow-winged grasshopper (Chorthippus biguttulus)'
+color: [0.41, 0.24, 0.15]
+collision: none
+license: 'CC0-1.0'
+source: 'DiNArDa (disc3d), https://sketchfab.com/3d-models/c6477f41cdea42e89acd2b9352562c42'

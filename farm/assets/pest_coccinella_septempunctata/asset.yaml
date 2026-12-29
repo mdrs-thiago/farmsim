@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00324
+footprint_m: 0.0087
+habitat: plant
+description: 'Seven-spot ladybird (Coccinella septempunctata)'
+color: [0.35, 0.07, 0.05]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'

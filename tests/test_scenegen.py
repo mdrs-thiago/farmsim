@@ -511,3 +511,23 @@ def test_variants_overrides_and_sweep(scenario, tmp_path):
         assert f.generated and f.has_ground_truth
         assert (ws.worlds_dir / f'{e["id"]}.sdf').is_file()
         assert 'path' in e and (tmp_path / 'paths' / f'{e["id"]}.yaml').is_file()
+
+
+def test_shipped_realistic_assets_are_light_textured_and_credited():
+    lib = AssetLibrary()
+    names = [n for n, a in lib.assets.items() if 'license' in a.meta]
+    assert len(names) == 33
+    for n in names:
+        a = lib[n]
+        parts = a.parts()
+        assert a.meta['source'] and a.kind in ('crop', 'weed', 'pest'), n
+        assert all(p.uv is not None and p.material.texture is not None for p in parts), n
+        assert sum(len(p.faces) for p in parts) <= {'pest': 600, 'crop': 900, 'weed': 5000}[a.kind], n
+        v = np.concatenate([p.vertices for p in parts])
+        size = np.ptp(v, axis=0).max()
+        assert np.isfinite(v).all() and v[:, 2].min() > -0.05, n
+        lo, hi = {'pest': (0.005, 0.08), 'crop': (0.15, 2.5), 'weed': (0.1, 0.9)}[a.kind]
+        assert lo < size < hi, n
+        if a.kind == 'crop':     # pests must be able to eat the leaves
+            hurt = a.damaged_parts({'defoliation': 0.4, 'discoloration': 0.5})
+            assert sum(len(p.faces) for p in hurt) < 0.9 * sum(len(p.faces) for p in parts), n

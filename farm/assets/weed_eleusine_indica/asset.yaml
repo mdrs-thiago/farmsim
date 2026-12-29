@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.344
+footprint_m: 0.45
+description: 'Goosegrass (Eleusine indica)'
+color: [0.39, 0.52, 0.23]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'

@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00955
+footprint_m: 0.029
+habitat: ground
+description: 'Oriental mole cricket (Gryllotalpa orientalis)'
+color: [0.61, 0.41, 0.27]
+collision: none
+license: 'CC0-1.0'
+source: 'ffish.asia / floraZia.com, https://sketchfab.com/3d-models/acaa7ae41665434bb5abf76335c295db'

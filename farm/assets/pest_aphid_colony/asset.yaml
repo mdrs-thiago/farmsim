@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00086
+footprint_m: 0.011
+habitat: plant
+description: 'Aphid colony, 5 to 11 individuals of about 2 mm'
+color: [0.56, 0.59, 0.31]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'

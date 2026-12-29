@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.0186
+footprint_m: 0.06
+habitat: ground
+description: 'Red slug (Arion rufus)'
+color: [0.84, 0.63, 0.44]
+collision: none
+license: 'CC-BY-4.0'
+source: '"Arion rufus" by BrandonHolt, https://sketchfab.com/3d-models/1777b0ce4ecb420193fe12f2cd597ebe. Recoloured'

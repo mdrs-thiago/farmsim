@@ -1,0 +1,12 @@
+kind: crop
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.40
+footprint_m: 0.39
+description: 'Potato in flower (Solanum tuberosum)'
+color: [0.20, 0.37, 0.10]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho, made for this project (shape and texture)'

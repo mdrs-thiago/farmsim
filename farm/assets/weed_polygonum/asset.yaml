@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.0462
+footprint_m: 0.41
+description: 'Knotgrass (Polygonum aviculare)'
+color: [0.39, 0.59, 0.19]
+collision: none
+license: 'Apache-2.0'
+source: 'CropCraft, Romea, https://github.com/Romea/cropcraft'

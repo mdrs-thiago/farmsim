@@ -579,6 +579,8 @@ The shipped models are low-poly placeholders, made by
 `python -m farmsim_farm.scenegen.placeholders`. To add a real crop or pest,
 drop in a folder with any mesh trimesh reads (OBJ+MTL, GLB, DAE, STL, PLY).
 It appears in the studio straight away.
+Realistic, textured crops (`crop_<name>`), weeds (`weed_<species>`) and pests
+(`pest_<species>`) are in the library too: `farm/assets/README.md` lists species, source and license.
 - Damage variants are made from any crop mesh: green parts lose leaves and
   turn yellow-brown.
 - Keep plants light. Instances are baked into a few static GLB meshes per

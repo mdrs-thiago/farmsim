@@ -1,0 +1,12 @@
+kind: weed
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.7, 1.3]
+height_m: 0.494
+footprint_m: 0.21
+description: 'Common sorrel (Rumex acetosa)'
+color: [0.65, 0.61, 0.22]
+collision: none
+license: 'CC0-1.0'
+source: 'ffish.asia / floraZia.com, https://sketchfab.com/3d-models/0b454a662a7a4a2890d3aec830ea2c75'

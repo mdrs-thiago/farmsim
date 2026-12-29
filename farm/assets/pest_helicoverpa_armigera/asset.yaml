@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.0059
+footprint_m: 0.036
+habitat: plant
+description: 'Cotton bollworm larva (Helicoverpa armigera)'
+color: [0.59, 0.59, 0.37]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'

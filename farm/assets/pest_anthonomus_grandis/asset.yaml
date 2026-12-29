@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.0041
+footprint_m: 0.0082
+habitat: plant
+description: 'Boll weevil (Anthonomus grandis), adapted from an acorn weevil'
+color: [0.43, 0.33, 0.24]
+collision: none
+license: 'CC-BY-4.0'
+source: '"Acorn Weevil (Curculio)" by Peter_TR, https://sketchfab.com/3d-models/1c488868adfe42fd85f1721c2f340749. Snout shortened, recoloured'

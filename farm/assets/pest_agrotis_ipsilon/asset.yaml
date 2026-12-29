@@ -1,0 +1,13 @@
+kind: pest
+mesh: mesh.obj
+base_scale: 1.0
+up: z
+scale: [0.85, 1.15]
+height_m: 0.00641
+footprint_m: 0.042
+habitat: ground
+description: 'Black cutworm larva (Agrotis ipsilon)'
+color: [0.35, 0.30, 0.25]
+collision: none
+license: 'BSD, same as farmsim'
+source: 'Welbert Filho (modelled for this project)'
